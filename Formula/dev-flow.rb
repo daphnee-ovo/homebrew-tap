@@ -13,6 +13,16 @@ class DevFlow < Formula
     end
   end
 
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v3.8.12/dow-v3.8.12-linux-aarch64.tar.gz"
+      sha256 "d29bca5b2d02a05ee508644e8c4601f34ea2b410b7215e58b63ea16e431eb654"
+    else
+      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v3.8.12/dow-v3.8.12-linux-x86_64.tar.gz"
+      sha256 "c686e530e73645dc806312f326eef28bbc92bca291e28c8cdf357a386c8d68f2"
+    end
+  end
+
   def install
     if (buildpath/"bin/dow").exist?
       bin.install "bin/dow" => "dow"
