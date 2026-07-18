@@ -1,25 +1,25 @@
 class DevFlow < Formula
   desc "Lightweight engineering workflow for Claude Code and Codex CLI agents"
   homepage "https://github.com/daphnee-ovo/dev-flow"
-  version "3.8.12"
+  version "0.3.6"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v3.8.12/dow-v3.8.12-darwin-arm64.tar.gz"
-      sha256 "d78294c7301833bcb6de19b2e416aef6512a04ac8e9afaa7b9f43d6404206460"
+      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v0.3.6/dow-v0.3.6-darwin-arm64.tar.gz"
+      sha256 "6a8f54661a59c6991e233ac0b66abc37fc93bc7b4dca8b09aceb9bb61484f86f"
     else
-      odie "dev-flow Homebrew package currently provides macOS arm64 only. Use the install script until a darwin-x86_64 release asset is available."
+      odie "dev-flow Homebrew package currently provides macOS arm64 only."
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v3.8.12/dow-v3.8.12-linux-aarch64.tar.gz"
-      sha256 "d29bca5b2d02a05ee508644e8c4601f34ea2b410b7215e58b63ea16e431eb654"
+      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v0.3.6/dow-v0.3.6-linux-aarch64.tar.gz"
+      sha256 "91d475fbf60a67b135c35d0ec98d7cc1289e425a111ea2f8837a4ae6d1b257aa"
     else
-      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v3.8.12/dow-v3.8.12-linux-x86_64.tar.gz"
-      sha256 "c686e530e73645dc806312f326eef28bbc92bca291e28c8cdf357a386c8d68f2"
+      url "https://github.com/daphnee-ovo/dev-flow/releases/download/v0.3.6/dow-v0.3.6-linux-x86_64.tar.gz"
+      sha256 "8251bd0afef33656e46b280d1cc57120c5457f0be2786f0ee9624d8547b4ab03"
     end
   end
 
@@ -29,7 +29,6 @@ class DevFlow < Formula
     else
       bin.install "dow"
     end
-
     pkgshare.install "bundle" if (buildpath/"bundle").directory?
   end
 
